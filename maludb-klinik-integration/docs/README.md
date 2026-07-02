@@ -394,20 +394,82 @@ for c in claims:
 
 ## Lizenz & Compliance
 
-- **MaluDB Core:** PostgreSQL License
-- **maludb-klinik-integration:** PostgreSQL License
-- **llama.cpp:** MIT License
-- **Qwen-2.5 Modelle:** Qwen License (Apache-2.0-ähnlich)
-- **Verbotene Dependencies:** Keine AGPL (TimescaleDB TSL, Citus, ParadeDB), keine GPL
+Dieses Projekt (`maludb-klinik-integration`) ist unter der **Apache License 2.0** lizenziert.
+
+### Lizenz-Matrix
+
+| Komponente | Lizenz | Verwendung |
+|---|---|---|
+| `maludb-klinik-integration/src/` (dieser Code) | **Apache 2.0** | Ingestion-Worker, Extraktoren, Dashboards |
+| `maludb-klinik-integration/tests/` | **Apache 2.0** | Unit-Tests und Fixtures |
+| `maludb-klinik-integration/configs/` | **Apache 2.0** | Debezium, NGINX, Tenant-Konfiguration |
+| `maludb-core/` (Git-Submodule) | PostgreSQL License | MaluDB Core Extension |
+| llama.cpp (in maludb-core) | MIT License | Lokale LLM-Inference |
+| Qwen-2.5 Modelle | Qwen License | Befund-Text-Extraktion |
+| psycopg 3.x | LGPL 3.0 | PostgreSQL-Client |
+| pgvector, pg_trgm, pg_partman, pgaudit | PostgreSQL License | DB-Extensions |
+
+**Wichtig:** Das `maludb-core/`-Submodul ([GunnarMUC/maludb-core-gm](https://github.com/GunnarMUC/maludb-core-gm)) ist ein Fork des ursprünglichen [edwardhonour/maludb-core](https://github.com/edwardhonour/maludb-core) und behält dessen ursprüngliche PostgreSQL-Lizenz. Der Integrationscode in diesem Repository ist eigenständig unter Apache 2.0 lizenziert und greift via libpq/psycopg auf die MaluDB-Core-Extension zu.
+
+**Verbotene Dependencies:** Keine AGPL (TimescaleDB TSL, Citus, ParadeDB), keine GPL. Vollständige Liste siehe [`tech-stack.md`](tech-stack.md) §8.
+
+### Copyright
+
+```
+Copyright 2026 Gunnar Mueller
+
+Licensed under the Apache License, Version 2.0.
+See LICENSE file in the project root for the full license text.
+```
 
 ---
 
-## Mitwirkung
+## Git & Mitwirkung
 
-Siehe [`docs/development-instructions.md`](development-instructions.md) für:
+### Repository
+
+```bash
+# Klonen inkl. Submodul
+git clone --recurse-submodules https://github.com/GunnarMUC/clinic-DE-maluDB.git
+
+# Submodul aktualisieren
+git submodule update --init --recursive
+```
+
+### Branch-Strategie
+
+```
+main
+  ├── phase-1/notaufnahme-ingestion
+  ├── phase-2/pacs-integration
+  ├── phase-3-4/kis-lis
+  ├── phase-5-7/op-wearables-pathologie
+  └── phase-8/retrieval-dashboards
+```
+
+### Commit-Konventionen
+
+Commits folgen [Conventional Commits](https://www.conventionalcommits.org/) mit **DCO-Sign-off**:
+
+```bash
+git commit -s -m "feat(ingestion): add PACS DICOM metadata transformer
+
+- Extracts Study UID, Series UID, Modality from WADO-RS
+- Generates SourcePackage with SHA-256 content deduplication
+
+Signed-off-by: Name <email@klinik.local>"
+```
+
+### Pull-Request-Checkliste
+
+- [ ] `pytest tests/unit/ -v` besteht (161 Tests)
+- [ ] Keine AGPL/GPL Dependencies hinzugefügt
+- [ ] DCO-Sign-off vorhanden
+- [ ] Dokumentation aktualisiert (docs/*.md)
+
+Siehe [`docs/development-instructions.md`](development-instructions.md) für vollständige Guidelines:
 - VS Code Setup & Extensions
 - Coding-Guidelines (Python, C, SQL)
-- Git-Workflow (DCO-sign-off, Branch-Strategie)
 - Test-Strategie (Unit, Integration, Performance)
 - Acceptance Criteria pro Phase
 

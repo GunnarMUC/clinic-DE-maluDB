@@ -11,3 +11,9 @@ venv/
 .ruff_cache/
 *.log
 .env
+.DS_Store
+*.swp
+*.swo
+.coverage
+htmlcov/
+

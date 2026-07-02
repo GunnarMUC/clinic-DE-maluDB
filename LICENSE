@@ -1,0 +1,11 @@
+maludb-klinik-integration
+Copyright 2026 Gunnar Mueller
+
+This repository (`clinic-DE-maluDB`) contains:
+
+1. The maludb-klinik-integration code (this directory) —
+   Licensed under Apache License, Version 2.0.
+
+2. The MaluDB Core (`maludb-core/`) as a git submodule —
+   Licensed under the terms of the original MaluDB project.
+   See `maludb-core/LICENSE` for the complete license text.

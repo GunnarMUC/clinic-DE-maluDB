@@ -7,7 +7,7 @@ name = "maludb-klinik-integration"
 version = "0.1.0"
 description = "MaluDB clinic integration — ingestion workers, claim extractors, and clinical dashboards"
 requires-python = ">=3.10"
-license = { text = "PostgreSQL" }
+license = { text = "Apache-2.0" }
 authors = [
     { name = "Klinik-IT", email = "it@klinik.local" }
 ]

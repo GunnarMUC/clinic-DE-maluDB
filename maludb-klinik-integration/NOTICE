@@ -1,0 +1,20 @@
+maludb-klinik-integration
+Copyright 2026 Gunnar Mueller
+
+This product includes software developed by the MaluDB project
+(https://github.com/edwardhonour/maludb-core), used as a git submodule
+under `maludb-core/`.
+
+The MaluDB Core component (`maludb-core/`) is licensed under the
+PostgreSQL License. See `maludb-core/LICENSE` for details.
+
+The following third-party components are used by the MaluDB Core:
+
+  - llama.cpp (MIT License) — `maludb-core/third_party/llama.cpp/`
+  - pgvector (PostgreSQL License) — PostgreSQL extension
+  - psycopg (LGPL 3.0) — Python PostgreSQL driver
+
+The integration code in `maludb-klinik-integration/src/`,
+`maludb-klinik-integration/tests/`, `maludb-klinik-integration/configs/`,
+and `maludb-klinik-integration/docs/` is licensed under the
+Apache License, Version 2.0 (see LICENSE in this directory).
