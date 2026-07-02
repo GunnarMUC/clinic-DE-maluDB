@@ -1,0 +1,24 @@
+{
+  "name": "pacs-postgres-connector",
+  "config": {
+    "connector.class": "io.debezium.connector.postgresql.PostgresConnector",
+    "database.hostname": "pacs-pg.klinik.local",
+    "database.port": "5432",
+    "database.user": "debezium",
+    "database.password": "${PACS_PG_PASSWORD}",
+    "database.dbname": "pacs_befund",
+    "table.include.list": "public.befund,public.study_metadata",
+    "publication.name": "dbz_pacs_publication",
+    "slot.name": "maludb_pacs_slot",
+    "plugin.name": "pgoutput",
+    "snapshot.mode": "initial",
+    "topic.prefix": "pacs-postgres",
+    "key.converter": "org.apache.kafka.connect.json.JsonConverter",
+    "value.converter": "org.apache.kafka.connect.json.JsonConverter",
+    "transforms": "unwrap",
+    "transforms.unwrap.type": "io.debezium.transforms.ExtractNewRecordState",
+    "transforms.unwrap.drop.tombstones": "false",
+    "max.batch.size": "1024",
+    "heartbeat.interval.ms": "5000"
+  }
+}

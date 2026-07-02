@@ -1,0 +1,15 @@
+{
+  "name": "lis-db2-connector",
+  "config": {
+    "connector.class": "io.debezium.connector.db2.Db2Connector",
+    "database.hostname": "lis-db2.klinik.local",
+    "database.port": "50000",
+    "database.user": "debezium_capture",
+    "database.password": "${LIS_DB2_PASSWORD}",
+    "database.dbname": "LISPROD",
+    "table.include.list": "LIS.LABORWERT,LIS.MATERIAL,LIS.GRENZWERT",
+    "snapshot.mode": "initial",
+    "topic.prefix": "lis-db2",
+    "signal.data.collection": "LIS.DEBEZIUM_SIGNAL"
+  }
+}

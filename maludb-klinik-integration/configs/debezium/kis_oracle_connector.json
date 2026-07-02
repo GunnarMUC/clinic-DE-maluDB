@@ -1,0 +1,29 @@
+{
+  "name": "kis-oracle-connector",
+  "config": {
+    "connector.class": "io.debezium.connector.oracle.OracleConnector",
+    "database.hostname": "kis-oracle.klinik.local",
+    "database.port": "1521",
+    "database.user": "debezium_capture",
+    "database.password": "${KIS_ORACLE_PASSWORD}",
+    "database.dbname": "KISPROD",
+    "database.pdb.name": "KISPDB",
+    "table.include.list": "KIS.FALL,KIS.PATIENT,KIS.BEWEGUNG,KIS.DIAGNOSE",
+    "column.include.list": "KIS.FALL.FALL_NR,KIS.FALL.AUFNAHMEZEIT,KIS.FALL.STATION,KIS.PATIENT.PATIENT_ID,KIS.DIAGNOSE.ICD10_CODE",
+    "snapshot.mode": "schema_only_recovery",
+    "topic.prefix": "kis-oracle",
+    "database.out.server.name": "kis_oracle_cdc",
+    "database.history.kafka.bootstrap.servers": "kafka.klinik.local:9092",
+    "database.history.kafka.topic": "kis.schema.changes",
+    "key.converter": "org.apache.kafka.connect.json.JsonConverter",
+    "value.converter": "org.apache.kafka.connect.json.JsonConverter",
+    "transforms": "route",
+    "transforms.route.type": "org.apache.kafka.connect.transforms.RegexRouter",
+    "transforms.route.regex": "kis-oracle.KIS.(.*)",
+    "transforms.route.replacement": "kis.$1",
+    "provide.transaction.metadata": "true",
+    "max.batch.size": "2048",
+    "max.queue.size": "8192",
+    "poll.interval.ms": "500"
+  }
+}

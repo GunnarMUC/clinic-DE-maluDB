@@ -1,0 +1,17 @@
+{
+  "name": "notaufnahme-connector",
+  "config": {
+    "connector.class": "io.debezium.connector.postgresql.PostgresConnector",
+    "database.hostname": "notaufnahme-pg.klinik.local",
+    "database.port": "5432",
+    "database.user": "debezium",
+    "database.password": "${NOTAUFNAHME_PG_PASSWORD}",
+    "database.dbname": "notaufnahme",
+    "table.include.list": "public.triage,public.verdachtsdiagnose,public.arztbrief",
+    "publication.name": "dbz_notaufnahme_publication",
+    "slot.name": "maludb_notaufnahme_slot",
+    "plugin.name": "pgoutput",
+    "snapshot.mode": "initial",
+    "topic.prefix": "notaufnahme"
+  }
+}

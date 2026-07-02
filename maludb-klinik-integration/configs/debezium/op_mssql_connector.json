@@ -1,0 +1,15 @@
+{
+  "name": "op-mssql-connector",
+  "config": {
+    "connector.class": "io.debezium.connector.sqlserver.SqlServerConnector",
+    "database.hostname": "op-mssql.klinik.local",
+    "database.port": "1433",
+    "database.user": "debezium",
+    "database.password": "${OP_MSSQL_PASSWORD}",
+    "database.names": "OPDB",
+    "table.include.list": "dbo.op_protokoll,dbo.op_checkliste,dbo.komplikation",
+    "snapshot.mode": "initial",
+    "topic.prefix": "op-mssql",
+    "database.encrypt": "false"
+  }
+}
