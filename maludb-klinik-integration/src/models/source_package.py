@@ -21,6 +21,8 @@ def _compute_sha256(content: bytes) -> bytes:
 
 
 def _parse_datetime(value) -> datetime:
+    if value is None:
+        return datetime.now(timezone.utc)
     if isinstance(value, datetime):
         return value
     if not isinstance(value, str):
