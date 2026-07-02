@@ -1,0 +1,3 @@
+[submodule "maludb-core"]
+	path = maludb-core
+	url = https://github.com/GunnarMUC/maludb-core-gm.git

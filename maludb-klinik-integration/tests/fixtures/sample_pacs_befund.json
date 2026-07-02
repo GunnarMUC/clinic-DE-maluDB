@@ -1,0 +1,11 @@
+{
+  "study_uid": "1.2.840.113619.2.55.3.2831164357.1234",
+  "series_uid": "1.2.840.113619.2.55.3.2831164358.5678",
+  "modality": "CT",
+  "body_part": "CHEST,ABDOMEN",
+  "contrast": true,
+  "befund_text": "CT Thorax/Abdomen: Milzruptur mit perisplenischem Hämatom. Keine freie Luft. Beckenringfraktur Typ C. Thoraxprellung mit Rippenfraktur 5-7 links.",
+  "befund_status": "vorlaeufig",
+  "radiologe": "dr_mueller",
+  "fall_nr": "M20260702001"
+}

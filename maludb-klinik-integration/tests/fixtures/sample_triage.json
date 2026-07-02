@@ -1,0 +1,18 @@
+{
+  "fall_nr": "M20260702001",
+  "triage_time": "2026-07-02T15:25:00+02:00",
+  "triage_level": "red",
+  "chief_complaint": "Polytrauma Motorrad",
+  "bp": "90/60",
+  "hr": 120,
+  "spo2": 88,
+  "rr": 24,
+  "suspected_diagnoses": [
+    "Verdacht_Milzruptur",
+    "Verdacht_Beckenringfraktur",
+    "Verdacht_Thoraxprellung"
+  ],
+  "anamnesis": "Patient bewusstlos, keine Ausweispapiere, Motorradunfall",
+  "bay": "3",
+  "patient_id": null
+}

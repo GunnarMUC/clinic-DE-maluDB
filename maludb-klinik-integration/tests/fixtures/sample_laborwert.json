@@ -1,0 +1,13 @@
+{
+  "fall_nr": "M20260702001",
+  "auftrags_nr": "LAB-2026-0702-0042",
+  "probe_id": "P-4221",
+  "messzeit": "2026-07-02T16:15:00+02:00",
+  "parameter_name": "Haemoglobin",
+  "wert": 8.2,
+  "einheit": "g/dL",
+  "ref_bereich": "12.0-16.0",
+  "flag": "L",
+  "material": "Vollblut",
+  "verfahren": "Photometrie"
+}
