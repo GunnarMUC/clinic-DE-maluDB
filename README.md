@@ -1,55 +1,51 @@
-# MaluDB Klinik-Integration — Projektübersicht
+# MaluDB Klinik-Integration
 
-**Projekt:** Enterprise Memory Core für Uniklinikum  
-**Ziel:** Semantische Integration heterogener klinischer Systeme (KIS, PACS, LIS, OP-Management, Notaufnahme, Wearables) unter einer bitemporalen, provenance-gesicherten Wissensschicht.
+**Enterprise Memory Core für Uniklinikum — semantische Integration klinischer Systeme unter bitemporaler Provenance-Schicht.**
 
-**Status:** Planung / Setup-Phase  
-**MaluDB-Version:** v4.0.0+  
-**PostgreSQL:** 17 (PGDG)  
-**OS:** Ubuntu 24.04 LTS
+[![Tests](https://img.shields.io/badge/tests-161%20passed-brightgreen)](maludb-klinik-integration/)
+[![Phase](https://img.shields.io/badge/phase-8%2F8%20complete-blue)](maludb-klinik-integration/)
+[![License](https://img.shields.io/badge/license-PostgreSQL-blue)](LICENSE)
 
 ---
 
-## Dokumentenstruktur
+## Auf einen Blick
 
-| Datei | Zweck |
-|-------|-------|
-| `architecture.md` | Systemarchitektur, Komponentendiagramm, Datenflüsse |
-| `data-model.md` | Klinik-spezifisches MaluDB-Datenmodell (Episodes, SVPOR, Claims, Facts) |
-| `tech-stack.md` | Technologie-Stack, Dependencies, Lizenz-Compliance |
-| `integration.md` | Schnittstellen zu Fremdsystemen (KIS, PACS, LIS, OP, Notaufnahme) |
-| `migration-plan.md` | Phasenplan: Ingestion → Echtzeit → Workflow → Cross-Domain |
-| `security-authz.md` | 3-Stage AuthZ, RLS, Tenant-Partitionierung, Datenschutz |
-| `setup-guide.md` | Bootstrap, Installation, Validierung auf Ubuntu 24.04 |
-| `development-instructions.md` | Coding-Guidelines, VS Code-Setup, Git-Workflow, Acceptance Criteria |
+Dieses Repository enthält den vollständigen Code für die Integration von **MaluDB v4.0.0** als zentralen Enterprise Memory Core in einer deutschen Uniklinik: **8 Transformers für 7 Quellsysteme**, LLM-basierte Claim-Extraktion (lokal, Open-Source), Dashboard-Clients und alle SQL-Funktionen.
 
----
+| Thema | Link |
+|-------|------|
+| **Vollständige README** | [maludb-klinik-integration/docs/README.md](maludb-klinik-integration/docs/README.md) |
+| **Architektur** | [maludb-klinik-integration/docs/architecture.md](maludb-klinik-integration/docs/architecture.md) |
+| **Datenmodell** | [maludb-klinik-integration/docs/data-model.md](maludb-klinik-integration/docs/data-model.md) |
+| **LLM-Integration** | [maludb-klinik-integration/docs/README.md#llm-integration](maludb-klinik-integration/docs/README.md#llm-integration) |
+| **Installation** | [maludb-klinik-integration/docs/setup-guide.md](maludb-klinik-integration/docs/setup-guide.md) |
+| **Security & DSGVO** | [maludb-klinik-integration/docs/security-authz.md](maludb-klinik-integration/docs/security-authz.md) |
+| **Entwicklung** | [maludb-klinik-integration/docs/development-instructions.md](maludb-klinik-integration/docs/development-instructions.md) |
+| **Migrationsplan** | [maludb-klinik-integration/docs/migration-plan.md](maludb-klinik-integration/docs/migration-plan.md) |
 
-## Schnellstart (nach Setup)
+## Schnellstart
 
 ```bash
-# Bootstrap (siehe setup-guide.md)
-sudo ./scripts/maludb-bootstrap
-
-# Validierung
-./scripts/maludb-validate
-
-# Erstes klinisches Tenant-Schema anlegen
-sudo -u postgres psql -d maludb -c "CREATE USER klinik_notaufnahme"
-sudo -u postgres psql -d maludb -c "GRANT maludb_user TO klinik_notaufnahme"
-sudo -u postgres psql -d maludb -c "CREATE SCHEMA notaufnahme AUTHORIZATION klinik_notaufnahme"
-sudo -u postgres psql -d maludb -c "ALTER ROLE klinik_notaufnahme SET search_path TO notaufnahme, maludb_core, public"
-sudo -u postgres psql -d maludb -c "SELECT * FROM maludb_core.enable_memory_schema('notaufnahme')"
+cd maludb-klinik-integration
+python3 -m venv .venv && source .venv/bin/activate
+pip install -e ".[test]"
+PYTHONPATH=src pytest tests/unit/ -v   # 161 passed
 ```
 
----
+## Struktur
 
-## Kontext: Der Extremfall
-
-**Szenario:** Polytrauma (Motorradunfall), bewusstlose Patientin, keine Ausweispapiere, 5 operative Systeme, 3 Datenbank-Technologien, unterschiedliche Patienten-IDs.
-
-**MaluDB-Aufgabe:** Ein Episode Object aggregiert in Echtzeit Triage, CT-Befund, Labor, OP-Planung unter einer semantischen, autorisierten, bitemporalen Schicht.
-
----
-
-*Dokumente basieren auf MaluDB-Core v4.0.0, PostgreSQL 17, Designing Data-Intensive Applications (Kleppmann).*
+```
+├── maludb-core/                  # MaluDB v4.0.0 PostgreSQL Extension (Submodule)
+├── maludb-klinik-integration/    # Klinik-Ingestion, Extraktoren, Dashboards
+│   ├── src/
+│   │   ├── models/               # SourcePackage, Claim, Fact, Episode
+│   │   ├── ingestion_workers/    # 8 Transformer (KIS bis Pathologie)
+│   │   ├── claim_extractors/     # LLM/Rule-basierte Extraktoren
+│   │   ├── llm_gateway/          # llama.cpp Qwen Provider
+│   │   ├── mc2db_clients/        # Notarzt, Chirurgie, QM Dashboards
+│   │   └── sql/                  # PL/pgSQL, RLS, Indexes
+│   ├── tests/                    # 161 Unit-Tests
+│   ├── configs/                  # Debezium, NGINX, Tenant Roles
+│   └── docs/                     # Architektur, Security, Migration
+└── *.md                          # Design-Dokumente (Kopie in docs/)
+```
