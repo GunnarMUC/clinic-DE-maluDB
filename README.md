@@ -3,6 +3,7 @@
 **Enterprise Memory Core für Uniklinikum — semantische Integration klinischer Systeme unter bitemporaler Provenance-Schicht.**
 
 [![License](https://img.shields.io/badge/License-Apache%202.0-blue.svg)](LICENSE)
+[![CI](https://github.com/GunnarMUC/clinic-DE-maluDB/actions/workflows/ci.yml/badge.svg)](https://github.com/GunnarMUC/clinic-DE-maluDB/actions)
 [![Python](https://img.shields.io/badge/python-3.10%2B-blue)](maludb-klinik-integration/pyproject.toml)
 [![Tests](https://img.shields.io/badge/tests-161%20passed-brightgreen)](maludb-klinik-integration/)
 [![Phase](https://img.shields.io/badge/phase-8%2F8%20complete-blue)](maludb-klinik-integration/)
